@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Play free multiplayer games in your browser. Battle on the rooftops in Pulse or escape the bunker together in Doors Down. Join from desktop or mobile."
+    />
+    <meta property="og:title" content="Boilr · Play together" />
+    <meta property="og:description" content="Pick a game, share a link and play with friends on desktop or mobile." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://boilr.dev/" />
+    <meta property="og:image" content="https://boilr.dev/assets/rooftops.webp" />
+    <meta property="og:image:alt" content="Pilots battling on the rooftops in Pulse" />
+    <link rel="canonical" href="https://boilr.dev/" />
+    <title>Boilr · Play together</title>
+    <link rel="icon" href="assets/boilr.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="hub.js"></script>
+  </head>
+  <body>
+    <div id="boilr-hub">
+      <svg aria-hidden="true" class="br-symbols" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="br-fire" viewBox="0 0 18 19">
+            <path
+              fill="currentColor"
+              d="M8 0h3v2h2v3h2v4h1V7h1v3h1v5h-2v2h-3v2H5v-2H2v-2H0V9h2V6h1v2h2V5h2V3h1z"
+            />
+            <path fill="#171717" d="M6 10h2v4H6zm5 0h2v4h-2z" />
+          </symbol>
+          <symbol id="br-layer" viewBox="0 0 24 24">
+            <path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+          </symbol>
+          <symbol id="br-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+          <symbol id="br-link" viewBox="0 0 24 24">
+            <path
+              d="m10 14 4-4M7.5 10.5l-3.1 3.1a4.25 4.25 0 0 0 6 6l3.1-3.1m3-3 3.1-3.1a4.25 4.25 0 0 0-6-6l-3.1 3.1"
+            />
+          </symbol>
+          <symbol id="br-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </symbol>
+          <symbol id="br-team" viewBox="0 0 24 24">
+            <circle cx="8.5" cy="8" r="3.5" />
+            <path d="M2 20v-1a6.6 4.5 0 0 1 13.2 0v1M16 4.9a3.35 3.35 0 0 1 0 6.4m2 3.4q4 1 4 5" />
+          </symbol>
+          <symbol id="br-start" viewBox="0 0 24 24">
+            <path
+              stroke="none"
+              fill="currentColor"
+              d="M5 4c0-1.6 1.5-2.2 2.8-1.45L21 10.63c1 .6 1 2.14 0 2.74L7.8 21.45C6.5 22.2 5 21.6 5 20Z"
+            />
+          </symbol>
+          <symbol id="br-plus" viewBox="0 0 7 7"><path d="M3 0H4V3H7V4H4V7H3V4H0V3H3Z" /></symbol>
+          <symbol id="br-cube" viewBox="0 0 20 18">
+            <path
+              d="M4 1h12v2h2v3h2v6h-2v2h-2v2h-3v2h-3v-4H8v2H5v2H1v-3h3v-2H2v-2H0V6h2V3h2z"
+              fill="currentColor"
+            />
+            <path d="M4 6h2v4H4zm5 0h2v4H9Z" fill="#171717" />
+          </symbol>
+          <symbol id="br-heart" viewBox="0 0 11 10">
+            <path d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1z" />
+          </symbol>
+          <symbol id="br-playfield" viewBox="0 0 154 52">
+            <g fill="currentColor" opacity=".22">
+              <path
+                d="M3 40h45v1H3zm6 3h7v1H9zm11 0h22v1H20zm80-11h54v1h-54zm7 3h9v1h-9zm12 0h22v1h-22zM49 49h10v1H49zm14 0h35v1H63z"
+              />
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width=".7"
+                d="M4 19v-2h1v-2h4v-3h2v-1h5v1h2v3h3v1h2v3zM129 9V7h2V5h4V2h2V1h5v1h2v3h4v2h1v2z"
+              />
+            </g>
+            <g fill="currentColor" opacity=".55">
+              <path d="M9 33h11v1H9zm-7 3h14v1H2zm12-6h5v1h-5zm118-5h10v1h-10zm3 3h14v1h-14zm-1-6h4v1h-4z" />
+            </g>
+            <g fill="currentColor">
+              <use href="#br-plus" x="30" y="6" width="5" height="5" />
+              <use href="#br-plus" x="95" y="36" width="5" height="5" />
+              <use href="#br-plus" x="58" y="19" width="3" height="3" />
+            </g>
+            <g fill="var(--hot)">
+              <use href="#br-plus" x="90" y="5" width="4" height="4" />
+              <use href="#br-plus" x="50" y="30" width="6" height="6" />
+              <use href="#br-plus" x="135" y="40" width="4" height="4" />
+            </g>
+            <g class="br-float">
+              <use href="#br-heart" x="69" y="10" width="14" height="13" fill="var(--hot)" />
+              <path d="M71 12h2v1h-1v2h-1Z" fill="white" />
+            </g>
+            <g color="var(--hot)">
+              <use href="#br-fire" x="21" y="15" width="20" height="21" />
+              <path fill="currentColor" d="M25 35h3v3h-5v-2h2zm8 0h3v1h3v2h-6z" />
+            </g>
+            <use href="#br-cube" x="105" y="11" width="21" height="19" color="var(--mauve)" />
+            <path d="M26 26h3v2h-3zm86-9h3v1h-3z" fill="white" opacity=".2" />
+            <g fill="none" stroke="currentColor" stroke-width="1" opacity=".45">
+              <path stroke-dasharray="1 2.7" d="M43 40q9-3 20 6m25 0q4-13 15-15" />
+            </g>
+            <g fill="currentColor" opacity=".75">
+              <path d="M61 47h4v-4h-1v3h-3zm29-6-2 5-4-1v-1l3 1 2-4z" />
+            </g>
+          </symbol>
+          <pattern id="br-grid" width="23" height="23" patternUnits="userSpaceOnUse">
+            <path d="M0 23V0h23" fill="none" stroke="#78787c" stroke-opacity=".22" />
+          </pattern>
+          <symbol id="br-machine" viewBox="0 0 310 120">
+            <path d="M0 0h310v120H0z" fill="url(#br-grid)" />
+            <g stroke="var(--hot)" stroke-width="1" fill="none" opacity=".68">
+              <path
+                d="M49 27h39l31 31h37m26 20h50l28 28h36M60 92h37l21-21h41m16-13h56l25-25h53M0 75h67l18-18h65m20 11h65l13 13h62"
+              />
+              <path d="M0 82h68l19-19h42m35-11h63l25-25h28m-70 57h18l27 27h20" />
+              <g fill="var(--hot)">
+                <circle cx="49" cy="27" r="2" />
+                <circle cx="60" cy="92" r="2" />
+                <circle cx="280" cy="27" r="2" />
+                <circle cx="232" cy="78" r="2" />
+                <circle cx="88" cy="27" r="2" />
+                <circle cx="67" cy="75" r="2" />
+              </g>
+            </g>
+            <g stroke="var(--hot)" stroke-width="1.5" stroke-linejoin="round" fill="#202020">
+              <path d="m115 75 55-26 55 26v6l-55 27-55-27Z" />
+              <path d="m115 75 55 26 55-26m-55 26v7" />
+              <path d="m115 56 55-26 55 26v6l-55 27-55-27Z" />
+              <path d="m115 56 55 26 55-26m-55 26v7" />
+              <path d="m115 37 55-26 55 26v6l-55 27-55-27Z" />
+              <path fill="var(--hot)" d="m115 37 55-26 55 26-55 26Z" />
+            </g>
+            <g transform="translate(170 35) scale(1 .55) rotate(-35)">
+              <path
+                fill="#191919"
+                d="M-3-18H3v4h4v8h4v-5h3v7h2V8h-4v4H8v3H-8v-3h-4V8h-4V-3h4v-7h3v5h4v-7h2z"
+              />
+              <path fill="var(--hot)" d="M-6 0h4v7h-4zm9 0h4v7H3z" />
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="br-page">
+        <header class="br-head">
+          <button class="br-brand" data-go="games" aria-label="Boilr home">
+            <svg aria-hidden="true"><use href="#br-fire" /></svg>boilr
+          </button>
+          <nav aria-label="Boilr">
+            <button data-go="games" aria-current="page">Games</button>
+            <button data-go="updates">Updates</button>
+            <button data-go="engine">
+              <svg class="br-icon" aria-hidden="true"><use href="#br-layer" /></svg
+              ><span><span class="br-prefix">Boilr </span>Engine</span>
+            </button>
+            <button data-go="about">About</button>
+          </nav>
+        </header>
+        <main>
+          <section data-view="games" aria-label="Game library">
+            <div class="br-intro">
+              <div>
+                <h1>Play together<span>.</span></h1>
+                <p>Browser multiplayer for desktop and mobile.</p>
+              </div>
+              <svg class="br-vignette" aria-hidden="true"><use href="#br-playfield" /></svg>
+            </div>
+            <div class="br-twins" aria-label="Game covers">
+              <article class="br-game br-arcade" aria-label="Pulse">
+                <div class="br-visual br-rooftops"></div>
+                <div class="br-upper">
+                  <span class="br-mode">Free-for-all</span>
+                  <button class="br-share" data-share="pulse" aria-label="Share Pulse">
+                    <svg class="br-icon"><use href="#br-link" /></svg>
+                  </button>
+                </div>
+                <div class="br-caption">
+                  <div>
+                    <h2 class="br-pulse">
+                      <button data-go="pulse" aria-label="Pulse details and screenshots">Pulse</button>
+                    </h2>
+                    <div class="br-meta">
+                      <span
+                        ><svg class="br-icon" aria-hidden="true"><use href="#br-team" /></svg>Up to 16
+                        players</span
+                      ><span
+                        ><svg class="br-icon" aria-hidden="true"><use href="#br-clock" /></svg>5 min</span
+                      >
+                    </div>
+                  </div>
+                  <a
+                    class="br-play"
+                    href="https://pulse-arena-f72a.evrn.chatgpt.site/"
+                    aria-label="Play Pulse"
+                    ><svg class="br-icon" aria-hidden="true"><use href="#br-start" /></svg>Play</a
+                  >
+                </div>
+              </article>
+              <article class="br-game br-survival" aria-label="Doors Down">
+                <div class="br-visual br-cover"></div>
+                <div class="br-upper">
+                  <span class="br-mode">Co-op survival</span>
+                  <button class="br-share" data-share="doors" aria-label="Share Doors Down">
+                    <svg class="br-icon"><use href="#br-link" /></svg>
+                  </button>
+                </div>
+                <div class="br-caption">
+                  <div>
+                    <h2>
+                      <button data-go="doors" aria-label="Doors Down details and screenshots">
+                        Doors Down
+                      </button>
+                    </h2>
+                    <div class="br-meta">
+                      <span
+                        ><svg class="br-icon" aria-hidden="true"><use href="#br-team" /></svg>1–4
+                        players</span
+                      ><span
+                        ><svg class="br-icon" aria-hidden="true"><use href="#br-clock" /></svg>15 min</span
+                      >
+                    </div>
+                  </div>
+                  <a class="br-play" href="https://doors-down.evrn.chatgpt.site/" aria-label="Play Doors Down"
+                    ><svg class="br-icon" aria-hidden="true"><use href="#br-start" /></svg>Play</a
+                  >
+                </div>
+              </article>
+            </div>
+            <div class="br-sharebox" hidden>
+              <div class="br-qrdock"></div>
+              <div class="br-sharebody">
+                <h3></h3>
+                <p>Scan to play on your phone or send the link. Anyone can join an open seat.</p>
+                <div class="br-copy">
+                  <input readonly aria-label="Public game address" /><button data-copy>Copy link</button>
+                </div>
+              </div>
+              <button class="br-close" aria-label="Close sharing">×</button>
+            </div>
+            <button class="br-banner" data-go="engine">
+              <span class="br-banner-text"
+                ><strong>Boilr Engine</strong> <span>What happens when the host leaves?</span></span
+              >
+              <svg class="br-board" aria-hidden="true"><use href="#br-machine" /></svg>
+              <span class="br-demo"
+                >Try the demo<svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg
+              ></span>
+            </button>
+          </section>
+          <section data-view="updates" hidden aria-label="Game updates">
+            <div class="br-intro">
+              <div>
+                <h1>What’s new<span>.</span></h1>
+                <p>Latest changes to the games on Boilr.</p>
+              </div>
+              <svg class="br-vignette" aria-hidden="true"><use href="#br-playfield" /></svg>
+            </div>
+            <div class="br-twins">
+              <article class="br-post">
+                <div
+                  class="br-shot br-impact"
+                  role="img"
+                  aria-label="A plane crashes on a rooftop in Pulse"
+                ></div>
+                <div>
+                  <div class="br-label">Pulse &nbsp; / &nbsp; v1.2.2</div>
+                  <h2>Go fullscreen with F</h2>
+                  <p>
+                    Press F to fill the screen with the arena. Press it again to return to your window. You
+                    can still type freely in chat and in the callsign field.
+                  </p>
+                  <button class="br-action" data-go="pulse">
+                    Explore Pulse <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                  </button>
+                </div>
+              </article>
+              <article class="br-post">
+                <div
+                  class="br-shot br-ridge"
+                  role="img"
+                  aria-label="The last gondola descends through the pines"
+                ></div>
+                <div>
+                  <div class="br-label">Doors Down &nbsp; / &nbsp; Build 015</div>
+                  <h2>Choose your frame rate</h2>
+                  <p>
+                    Open Settings and look for V-Sync / FPS. Follow your screen’s refresh rate or pick a
+                    target from 90 to 320 FPS. Turn on Show FPS and ping to see how your device keeps up.
+                  </p>
+                  <button class="br-action" data-go="doors">
+                    Explore Doors Down <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section data-view="launch" hidden aria-label="Game details">
+            <button class="br-back" data-go="games">
+              <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>All games
+            </button>
+            <div class="br-launch">
+              <div class="br-gallery">
+                <div class="br-gallery-main" role="img"></div>
+                <div class="br-thumbs">
+                  <button data-frame="0"></button><button data-frame="1"></button
+                  ><button data-frame="2"></button>
+                </div>
+              </div>
+              <div class="br-brief">
+                <div class="br-label"></div>
+                <h1></h1>
+                <p class="br-pitch"></p>
+                <a class="br-action br-start-game"
+                  ><svg class="br-icon" aria-hidden="true"><use href="#br-start" /></svg>Play now</a
+                >
+                <div class="br-scan">
+                  <div class="br-qrdock"></div>
+                  <div>
+                    <h3>Scan to play</h3>
+                    <p>Open the game on your phone or copy the browser link below.</p>
+                  </div>
+                </div>
+                <div class="br-copy">
+                  <input readonly aria-label="Game address" /><button data-copy>Copy link</button>
+                </div>
+                <p class="br-public"></p>
+              </div>
+            </div>
+          </section>
+          <section data-view="engine" hidden aria-label="Boilr Engine concept">
+            <div class="br-intro">
+              <div>
+                <h1>Boilr Engine<span>.</span></h1>
+                <p>A proposed toolkit for multiplayer, controls and rendering across games.</p>
+              </div>
+              <svg class="br-vignette" aria-hidden="true"><use href="#br-playfield" /></svg>
+            </div>
+            <div class="br-lab" data-step="0">
+              <div class="br-net" aria-hidden="true">
+                <svg viewBox="0 0 320 202" preserveAspectRatio="none">
+                  <path class="br-route br-mainpath" d="M62 36H258 M62 36V160 M62 36L258 160" />
+                  <path class="br-route br-standpath" d="M258 36V160 M258 36L62 160" />
+                  <path class="br-route br-newpath" d="M62 160H258" />
+                </svg>
+                <div class="br-node br-one">
+                  <svg><use href="#br-fire" /></svg><b>P1 · Host</b>
+                </div>
+                <div class="br-node br-two">
+                  <svg><use href="#br-cube" /></svg><b>P2 · Backup</b>
+                </div>
+                <div class="br-node br-three">
+                  <svg><use href="#br-cube" /></svg><b>P3</b>
+                </div>
+                <div class="br-node br-four">
+                  <svg><use href="#br-fire" /></svg><b>P4</b>
+                </div>
+              </div>
+              <div class="br-labtext">
+                <div class="br-label">Pulse &nbsp; / &nbsp; Interactive demo</div>
+                <div aria-live="polite" aria-atomic="true">
+                  <h2></h2>
+                  <p></p>
+                </div>
+                <button id="br-drop" class="br-action"></button>
+              </div>
+            </div>
+            <div class="br-notes">
+              <div>
+                <h3>What each game brings</h3>
+                <p>
+                  Pulse keeps a second player connected to the group. Doors Down gives its backup the world
+                  state and separates movement from purchases and other lasting changes.
+                </p>
+              </div>
+              <div>
+                <h3>The next shared feature</h3>
+                <p>
+                  Private rooms. Give each group its own link, then let friends switch games together. Today,
+                  each game has one public multiplayer lobby.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section data-view="about" hidden aria-label="About Boilr">
+            <div class="br-intro">
+              <div>
+                <h1>About Boilr<span>.</span></h1>
+                <p>Boilr is a collection of multiplayer games you can join from a phone or computer.</p>
+              </div>
+              <svg class="br-vignette" aria-hidden="true"><use href="#br-playfield" /></svg>
+            </div>
+            <div class="br-lab">
+              <div class="br-screens" aria-hidden="true">
+                <div class="br-monitor br-shot br-rooftops"></div>
+                <div class="br-phone br-shot br-cover"></div>
+              </div>
+              <div>
+                <div class="br-label">Play today</div>
+                <h2>Send a link to the group chat</h2>
+                <p>
+                  Five minutes to spare? Challenge your friends in Pulse. Got fifteen? Escape the bunker
+                  together in Doors Down. Both run in your browser without an install or an account.
+                  Each game has one public lobby where anyone can take an open seat.
+                </p>
+                <button class="br-action" data-go="games">
+                  Pick a game <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="br-notes">
+              <div>
+                <h3>Keep the party together</h3>
+                <p>
+                  Both games are in active development. The next goal is a private invite link just for your
+                  friends. Later, your party could switch games together using that same link.
+                </p>
+                <button class="br-text-link" data-go="updates">
+                  See the latest updates <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                </button>
+              </div>
+              <div>
+                <h3>A shared engine</h3>
+                <p>
+                  We want every game to benefit when we improve touch controls or fix a network glitch.
+                  Boilr Engine would let the games share that code.
+                  Try disconnecting the host in the Pulse demo to see how another player takes over.
+                </p>
+                <button class="br-text-link" data-go="engine">
+                  Try the handoff demo <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+        <footer>
+          <span
+            ><svg aria-hidden="true"><use href="#br-fire" /></svg>boilr.dev</span
+          ><span>Made by Evren Ucar</span>
+        </footer>
+        <div role="status" class="br-announcement"></div>
+      </div>
+    </div>
+  </body>
+</html>
