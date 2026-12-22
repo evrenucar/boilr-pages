@@ -1,6 +1,6 @@
 @font-face {
   font-family: BoilrPoster;
-  src: url('assets/anton-Anton-Regular.ttf') format('truetype');
+  src: url('/assets/anton-Anton-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -24,15 +24,15 @@ body {
   --hot: #ff5628;
   --mauve: light-dark(#9560ef, #b58aff);
   --curve: 17px;
-  --rooftops: url('assets/rooftops.webp');
-  --cover: url('assets/cover.webp');
-  --impact: url('assets/impact.webp');
-  --ridge: url('assets/ridge.webp');
-  --tunnel: url('assets/tunnel.webp');
-  --server-room: url('assets/server-room.webp');
-  --mill: url('assets/mill.webp');
-  --bay: url('assets/bay.webp');
-  --bridge: url('assets/bridge.webp');
+  --rooftops: url('/assets/rooftops.webp');
+  --cover: url('/assets/cover.webp');
+  --impact: url('/assets/impact.webp');
+  --ridge: url('/assets/ridge.webp');
+  --tunnel: url('/assets/tunnel.webp');
+  --server-room: url('/assets/server-room.webp');
+  --mill: url('/assets/mill.webp');
+  --bay: url('/assets/bay.webp');
+  --bridge: url('/assets/bridge.webp');
   container: boilr / inline-size;
   background: var(--br-paper);
   color: var(--ink);
