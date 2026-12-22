@@ -35,7 +35,7 @@ const games = {
     tag: 'Rally · 1–4 drivers · Alpha',
     pitch:
       'It’s 5 AM on Mill Road. Take a worn car through 6.35 km of wet tarmac, gravel and mud. Pull into Bay 07 for repairs between laps.',
-    join: 'Choose Drive together and join an open drive, or create an invite for friends. Your car and garage stay in this browser.',
+    join: 'Drive now pairs you with other drivers on Mill Road. Pick Solo for a lap alone or Invite to bring friends. Your garage stays on this device.',
     qr: '/assets/frontline-qr.svg',
     photos: ['mill', 'bay', 'bridge'],
     alts: [

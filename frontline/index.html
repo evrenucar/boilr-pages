@@ -26,7 +26,7 @@
     <link rel="icon" href="/assets/boilr.svg" type="image/svg+xml" />
     <link rel="preload" href="/" as="fetch" crossorigin />
     <link rel="stylesheet" href="/style.css?v=4" />
-    <link rel="modulepreload" href="/hub.js?v=4" />
+    <link rel="modulepreload" href="/hub.js?v=5" />
   </head>
   <body>
     <main style="margin:10vh auto;max-width:36rem;padding:1rem;font:1rem/1.5 system-ui">
@@ -42,7 +42,7 @@
         const hub = page.getElementById('boilr-hub')
         if (hub) {
           document.body.replaceChildren(hub)
-          await import('/hub.js?v=4')
+          await import('/hub.js?v=5')
         }
       }
     </script>
