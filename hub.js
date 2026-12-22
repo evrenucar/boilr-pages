@@ -9,7 +9,7 @@ const games = {
     pitch:
       'Drop onto the rooftops. Chain three jumps with an air dash and take down the other pilots before the clock runs out.',
     join: 'All pilots share one public arena. Send a friend this link to join the same match if there’s space.',
-    qr: 'assets/pulse-qr.svg',
+    qr: '/assets/pulse-qr.svg',
     photos: ['rooftops', 'server-room', 'impact'],
     alts: ['Pilots on the rooftops at sunset', 'The neon server room', 'A plane hits the arena'],
   },
@@ -20,7 +20,7 @@ const games = {
     pitch:
       'The night shift is missing. Board up the windows, fight off the infected and get the last gondola running before time runs out.',
     join: 'Choose Co-op for the public bunker. Anyone with the link can join an open seat. Solo starts a private run.',
-    qr: 'assets/doors-qr.svg',
+    qr: '/assets/doors-qr.svg',
     photos: ['cover', 'ridge', 'tunnel'],
     alts: [
       'Survivors battle the infected in Bunker 04',
@@ -36,7 +36,7 @@ const games = {
     pitch:
       'It’s 5 AM on Mill Road. Take a worn car through 6.35 km of wet tarmac, gravel and mud. Pull into Bay 07 for repairs between laps.',
     join: 'Choose Drive together and join an open drive, or create an invite for friends. Your car and garage stay in this browser.',
-    qr: 'assets/frontline-qr.svg',
+    qr: '/assets/frontline-qr.svg',
     photos: ['mill', 'bay', 'bridge'],
     alts: [
       'Following a red car through the mill district at dawn',
@@ -134,8 +134,18 @@ function display(next) {
   handoff(0)
 }
 
+let displayedURL
 function route() {
-  const section = location.hash.slice(1)
+  // Give copied links a real path with its own preview. Keep old #frontline bookmarks working.
+  const rallyPage = location.pathname === '/frontline/' || location.pathname === '/frontline/index.html'
+  const section = location.hash.slice(1) || (rallyPage ? 'frontline' : '')
+  const path = section === 'frontline' ? '/frontline/' : '/'
+  if (rallyPage || section === 'frontline') {
+    const url = path + location.search + (section === 'frontline' ? '' : location.hash)
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url)
+  }
+  document.querySelector('link[rel="canonical"]').href = 'https://boilr.dev' + path
+  displayedURL = location.href
   const pages = { games: 'Play together', engine: 'Boilr Engine', updates: 'Updates', about: 'About' }
   display(gameKey(section) || Object.hasOwn(pages, section) ? section : 'games')
   const title = games[view]?.name || pages[view]
@@ -196,5 +206,10 @@ many('[data-copy]').forEach((button) => {
     }, 2300)
   }
 })
-window.addEventListener('hashchange', route)
+// Crossing paths can fire only popstate, while a hash change can fire both events.
+function syncRoute() {
+  if (location.href !== displayedURL) route()
+}
+window.addEventListener('popstate', syncRoute)
+window.addEventListener('hashchange', syncRoute)
 route()
