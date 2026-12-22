@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Play free multiplayer games in your browser. Battle on the rooftops in Pulse or escape the bunker together in Doors Down. Join from desktop or mobile."
+      content="Play free multiplayer games in your browser. Race through the rain in Frontline Rally, battle on the rooftops in Pulse or escape the bunker in Doors Down. Join from desktop or mobile."
     />
     <meta property="og:title" content="Boilr · Play together" />
     <meta property="og:site_name" content="Boilr" />
-    <meta property="og:description" content="Battle on the rooftops in Pulse or escape the bunker together in Doors Down. Play free on desktop or mobile." />
+    <meta property="og:description" content="Race through the rain in Frontline Rally, battle on the rooftops in Pulse or escape the bunker in Doors Down. Play free on desktop or mobile." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://boilr.dev/" />
     <meta property="og:image" content="https://boilr.dev/assets/boilr-social-v1.jpg" />
@@ -20,14 +20,14 @@
     <meta property="og:image:alt" content="Boilr · Multiplayer games in your browser. The orange flame between the rooftops of Pulse and the mountain gondola of Doors Down." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Boilr · Play together" />
-    <meta name="twitter:description" content="Play Pulse and Doors Down with friends on desktop or mobile. No install or account needed." />
+    <meta name="twitter:description" content="Play Pulse, Doors Down and Frontline Rally with friends on desktop or mobile. No install or account needed." />
     <meta name="twitter:image" content="https://boilr.dev/assets/boilr-social-v1.jpg" />
     <meta name="twitter:image:alt" content="Boilr · Multiplayer games in your browser. Pixel art of the Pulse skyline and the Doors Down gondola." />
     <link rel="canonical" href="https://boilr.dev/" />
     <title>Boilr · Play together</title>
     <link rel="icon" href="assets/boilr.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="hub.js"></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="hub.js?v=3"></script>
   </head>
   <body>
     <div id="boilr-hub">
@@ -48,6 +48,11 @@
             <path
               d="m10 14 4-4M7.5 10.5l-3.1 3.1a4.25 4.25 0 0 0 6 6l3.1-3.1m3-3 3.1-3.1a4.25 4.25 0 0 0-6-6l-3.1 3.1"
             />
+          </symbol>
+          <symbol id="br-route" viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="18" cy="18" r="2.5" />
+            <path d="M8.5 6H18a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h9.5" />
           </symbol>
           <symbol id="br-clock" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="9" />
@@ -238,6 +243,31 @@
                   >
                 </div>
               </article>
+              <article class="br-game br-rally" aria-label="Frontline Rally">
+                <div class="br-visual br-mill"></div>
+                <div class="br-upper">
+                  <span class="br-mode">Rally · Alpha</span>
+                  <button class="br-share" data-share="frontline" aria-label="Share Frontline Rally">
+                    <svg class="br-icon"><use href="#br-link" /></svg>
+                  </button>
+                </div>
+                <div class="br-caption">
+                  <div>
+                    <h2>
+                      <button data-go="frontline" aria-label="Frontline Rally details and screenshots">
+                        Frontline Rally
+                      </button>
+                    </h2>
+                    <div class="br-meta">
+                      <span><svg class="br-icon" aria-hidden="true"><use href="#br-team" /></svg>1–4 drivers</span>
+                      <span><svg class="br-icon" aria-hidden="true"><use href="#br-route" /></svg>6.35 km</span>
+                    </div>
+                  </div>
+                  <a class="br-play" href="https://frontline-rally.evrn.chatgpt.site/" aria-label="Play Frontline Rally"
+                    ><svg class="br-icon" aria-hidden="true"><use href="#br-start" /></svg>Play</a
+                  >
+                </div>
+              </article>
             </div>
             <div class="br-sharebox" hidden>
               <div class="br-qrdock"></div>
@@ -269,6 +299,20 @@
               <svg class="br-vignette" aria-hidden="true"><use href="#br-playfield" /></svg>
             </div>
             <div class="br-twins">
+              <article class="br-post br-rally-update">
+                <div class="br-shot br-bay" role="img" aria-label="A battered Kestrel outside the Mill Road garages"></div>
+                <div>
+                  <div class="br-label">Frontline Rally &nbsp; / &nbsp; Alpha</div>
+                  <h2>Drive Mill Road together</h2>
+                  <p>
+                    Pick a car and meet up to three other drivers in the rain. Join an open drive or send
+                    friends an invite. Each car and its repairs stay on the driver’s device.
+                  </p>
+                  <button class="br-action" data-go="frontline">
+                    Explore Frontline Rally <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
+                  </button>
+                </div>
+              </article>
               <article class="br-post">
                 <div
                   class="br-shot br-impact"
@@ -382,14 +426,15 @@
                 <h3>What each game brings</h3>
                 <p>
                   Pulse keeps a second player connected to the group. Doors Down gives its backup the world
-                  state and separates movement from purchases and other lasting changes.
+                  state and separates movement from purchases and other lasting changes. Frontline Rally
+                  connects drivers to one another so a convoy can keep moving when anyone leaves.
                 </p>
               </div>
               <div>
                 <h3>The next shared feature</h3>
                 <p>
-                  Private rooms. Give each group its own link, then let friends switch games together. Today,
-                  each game has one public multiplayer lobby.
+                  Frontline Rally has invite links for private drives. The next step is to let friends
+                  switch games together without starting a new group.
                 </p>
               </div>
             </div>
@@ -411,9 +456,9 @@
                 <div class="br-label">Play today</div>
                 <h2>Send a link to the group chat</h2>
                 <p>
-                  Five minutes to spare? Challenge your friends in Pulse. Got fifteen? Escape the bunker
-                  together in Doors Down. Both run in your browser without an install or an account.
-                  Each game has one public lobby where anyone can take an open seat.
+                  Five minutes to spare? Challenge friends in Pulse. Got fifteen? Escape the bunker in
+                  Doors Down. For a longer drive, take a convoy out in Frontline Rally. All three run
+                  in your browser without an install or an account.
                 </p>
                 <button class="br-action" data-go="games">
                   Pick a game <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>
@@ -424,8 +469,8 @@
               <div>
                 <h3>Keep the party together</h3>
                 <p>
-                  Both games are in active development. The next goal is a private invite link just for your
-                  friends. Later, your party could switch games together using that same link.
+                  In Frontline Rally, choose Drive together and then Create invite to drive with friends.
+                  To meet new players, join an open drive or jump into the public lobby in Pulse or Doors Down.
                 </p>
                 <button class="br-text-link" data-go="updates">
                   See the latest updates <svg class="br-icon" aria-hidden="true"><use href="#br-next" /></svg>

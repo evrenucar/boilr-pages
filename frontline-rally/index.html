@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Frontline Rally · Boilr</title>
+    <meta name="description" content="Drive Mill Road in the rain. A free browser rally for 1–4 drivers on desktop and mobile." />
+    <meta property="og:title" content="Frontline Rally · Boilr" />
+    <meta property="og:description" content="Meet at the mill at 5 AM. Drive 6.35 km of wet tarmac, gravel and mud with up to three friends." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://boilr.dev/frontline-rally/" />
+    <meta property="og:image" content="https://boilr.dev/assets/mill.webp" />
+    <meta property="og:image:alt" content="Driving in convoy on Mill Road before sunrise" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://boilr.dev/frontline-rally/" />
+    <link rel="icon" href="/assets/boilr.svg" />
+    <style>body{color-scheme:dark;background:#101b22;color:#e3e7e7;font:1rem/1.5 system-ui;margin:10vh 8vw}a{color:#ffb475}</style>
+  </head>
+  <body>
+    <a id="play" href="https://frontline-rally.evrn.chatgpt.site/">Play Frontline Rally</a>
+    <script>
+      const game = document.getElementById('play')
+      game.href += location.search + location.hash
+      location.replace(game.href)
+    </script>
+  </body>
+</html>

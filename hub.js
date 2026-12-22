@@ -28,6 +28,22 @@ const games = {
       'A chase through the service tunnel',
     ],
   },
+  frontline: {
+    name: 'Frontline Rally',
+    url: one('.br-rally .br-play').href,
+    shareURL: 'https://boilr.dev/frontline-rally/',
+    tag: 'Rally · 1–4 drivers · Alpha',
+    pitch:
+      'It’s 5 AM on Mill Road. Take a worn car through 6.35 km of wet tarmac, gravel and mud. Pull into Bay 07 for repairs between laps.',
+    join: 'Choose Drive together and join an open drive, or create an invite for friends. Your car and garage stay in this browser.',
+    qr: 'assets/frontline-qr.svg',
+    photos: ['mill', 'bay', 'bridge'],
+    alts: [
+      'Following a red car through the mill district at dawn',
+      'A Kestrel with a patched rear window outside the garages',
+      'Crossing a steel bridge in the rain from the driver’s seat',
+    ],
+  },
 }
 const gameKey = (k) => Object.hasOwn(games, k)
 const demo = [
@@ -69,7 +85,7 @@ function address(el, game) {
   image.src = game.qr
   image.alt = 'Scan to play ' + game.name
   dock.replaceChildren(image)
-  el.querySelector('input').value = game.url
+  el.querySelector('input').value = game.shareURL || game.url
   el.querySelector('button[data-copy]').textContent = 'Copy link'
 }
 function gallery(idx) {
@@ -105,6 +121,7 @@ function display(next) {
   })
   if (playing) {
     const game = games[view]
+    launch.dataset.game = view
     one('.br-brief .br-label').textContent = game.tag
     one('.br-brief h1').textContent = game.name
     one('.br-pitch').textContent = game.pitch
