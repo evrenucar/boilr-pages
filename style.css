@@ -891,7 +891,7 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
 }
-@container (min-width:1000px) {
+@container boilr (min-width:1000px) {
   #boilr-hub .br-arcade .br-visual {
     background-position-x: 13%;
   }
@@ -909,7 +909,7 @@ body {
     padding: 2cqw;
   }
 }
-@container (min-width:636px) and (max-width:999.99px) {
+@container boilr (min-width:636px) and (max-width:999.99px) {
   #boilr-hub :is(.br-rally, .br-rally-update) {
     grid-column: 1 / -1;
   }
